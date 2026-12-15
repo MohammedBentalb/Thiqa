@@ -1,0 +1,55 @@
+services:
+  nginx:
+    image: nginx:alpine
+    container_name: nginx-web
+    ports:
+      - "${NGINX_PORTS}"
+    volumes:
+      - ../nginx/default.conf:/etc/nginx/templates/default.conf.template:ro
+    environment:
+      API_PORT: ${API_PORT}
+    depends_on:
+      - api
+    restart: unless-stopped
+ 
+  api:
+    build:
+      context: ../api
+      dockerfile: ../docker/Dockerfile
+    environment:
+      FORWARDED_ALLOW_IPS: "*" # trust the headers set by nginx
+    volumes:
+      - ../api:/code
+      - /code/.venv
+    command: uv run fastapi run main.py --host 0.0.0.0 --port ${API_PORT}
+
+  rabbitmq:
+    image: rabbitmq:4-management
+    container_name: rabbitmq
+    hostname: rabbitmq
+    restart: unless-stopped
+    ports:
+      - "${RABBITMQ_PORTS}"   # AMQP protocol port
+      - "${RABBITMQ_MANAGEMENT_PORTS}" # Management UI port
+    environment:
+      RABBITMQ_DEFAULT_USER: ${RABBITMQ_USER}
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASSWORD}
+    volumes:
+      - rabbitmq_data:/var/lib/rabbitmq
+
+  db:
+    image: postgres:16
+    container_name: postgres_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    ports:
+      - "${POSTGRES_PORTS}"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  rabbitmq_data:
+  postgres_data:
