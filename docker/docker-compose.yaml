@@ -17,11 +17,14 @@ services:
       context: ../api
       dockerfile: ../docker/Dockerfile
     environment:
-      FORWARDED_ALLOW_IPS: "*" # trust the headers set by nginx
+      FORWARDED_ALLOW_IPS: "*"
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}
+    depends_on:
+      - db
     volumes:
       - ../api:/code
       - /code/.venv
-    command: uv run fastapi run main.py --host 0.0.0.0 --port ${API_PORT}
+    command: uv run fastapi run app/main.py --host 0.0.0.0 --port ${API_PORT}
 
   rabbitmq:
     image: rabbitmq:4-management
