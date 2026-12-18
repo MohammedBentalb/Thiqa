@@ -1,5 +1,10 @@
 from fastapi import FastAPI
+from app.core.exception_handlers import ExceptionHandlers
+from app.routers.userRouter import router as user_router
+
 app = FastAPI()
+ExceptionHandlers().register(app)
+app.include_router(user_router, prefix='/api/v1')
 
 @app.get("/")
 def main():
