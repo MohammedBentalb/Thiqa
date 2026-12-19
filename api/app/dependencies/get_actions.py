@@ -3,7 +3,11 @@ from fastapi import Depends
 from app.actions.assigment.checkAssignmentAction import CheckAssignmentAction
 from app.actions.assigment.createAssignmentAction import CreateAssignmentAction
 from app.actions.assigment.getClientAssignmentAction import GetClientAssignmentAction
+from app.actions.assigment.listAssignmentsAction import ListAssignmentsAction
+from app.actions.assigment.reassignClientAction import ReassignClientAction
 from app.actions.changeUserStatusAction import ChangeUserStatusAction
+from app.actions.checkRoleAction import CheckRoleAction
+from app.actions.checkStatusAction import CheckStatusAction
 from app.actions.checkUserStatusAction import CheckUserStatusAction
 from app.actions.createUserAction import CreateUserAction
 from app.actions.getUserAction import GetUserAction
@@ -37,12 +41,22 @@ def get_check_user_status_action(userRepo: UserRepoDep, transition: UserStatusTr
 def get_change_user_status_action(uow: UowDep, userRepo: UserRepoDep) -> ChangeUserStatusAction:
     return ChangeUserStatusAction(uow, userRepo)
 
+
+def get_check_role_action() -> CheckRoleAction:
+    return CheckRoleAction()
+
+
+def get_check_status_action() -> CheckStatusAction:
+    return CheckStatusAction()
+
 CreateUserActionDep = Annotated[CreateUserAction, Depends(get_create_user_action)]
 GetUserActionDep = Annotated[GetUserAction, Depends(get_get_user_action)]
 ListUsersActionDep = Annotated[ListUsersAction, Depends(get_list_users_action)]
 UpdateUserActionDep = Annotated[UpdateUserAction, Depends(get_update_user_action)]
 CheckUserStatusActionDep = Annotated[CheckUserStatusAction, Depends(get_check_user_status_action)]
 ChangeUserStatusActionDep = Annotated[ChangeUserStatusAction, Depends(get_change_user_status_action)]
+CheckRoleActionDep = Annotated[CheckRoleAction, Depends(get_check_role_action)]
+CheckStatusActionDep = Annotated[CheckStatusAction, Depends(get_check_status_action)]
 
 
 def get_create_assignment_action(uow: UowDep, assignmentRepo: AssignmentRepoDep) -> CreateAssignmentAction:
@@ -57,6 +71,16 @@ def get_get_client_assignment_action(assignmentRepo: AssignmentRepoDep) -> GetCl
     return GetClientAssignmentAction(assignmentRepo)
 
 
+def get_reassign_client_action(uow: UowDep, assignmentRepo: AssignmentRepoDep) -> ReassignClientAction:
+    return ReassignClientAction(uow, assignmentRepo)
+
+
+def get_list_assignments_action(assignmentRepo: AssignmentRepoDep) -> ListAssignmentsAction:
+    return ListAssignmentsAction(assignmentRepo)
+
+
 CreateAssignmentActionDep = Annotated[CreateAssignmentAction, Depends(get_create_assignment_action)]
 CheckAssignmentActionDep = Annotated[CheckAssignmentAction, Depends(get_check_assignment_action)]
 GetClientAssignmentActionDep = Annotated[GetClientAssignmentAction, Depends(get_get_client_assignment_action)]
+ReassignClientActionDep = Annotated[ReassignClientAction, Depends(get_reassign_client_action)]
+ListAssignmentsActionDep = Annotated[ListAssignmentsAction, Depends(get_list_assignments_action)]
