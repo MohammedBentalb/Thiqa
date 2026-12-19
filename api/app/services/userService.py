@@ -5,6 +5,7 @@ from app.actions.createUserAction import CreateUserAction
 from app.actions.getUserAction import GetUserAction
 from app.actions.listUsersAction import ListUsersAction
 from app.actions.updateUserAction import UpdateUserAction
+from app.mappers.userMapper import toUserPage, toUserRead
 from app.schemas.pageSchemas import Page
 from app.schemas.userSchemas import UserCreate, UserFilters, UserRead, UserStatusUpdate, UserUpdate
 
@@ -20,17 +21,18 @@ class UserService:
         self.changeStatus = changeStatus
 
     def create(self, data: UserCreate) -> UserRead:
-        return self.createUser.execute(data)
+        return toUserRead(self.createUser.execute(data))
 
     def get(self, user_id: UUID) -> UserRead:
-        return self.getUser.execute(user_id)
+        return toUserRead(self.getUser.execute(user_id))
 
     def list(self, filters: UserFilters) -> Page[UserRead]:
-        return self.listUsers.execute(filters)
+        users, total = self.listUsers.execute(filters)
+        return toUserPage(users, total, filters.page, filters.size)
 
     def update(self, user_id: UUID, data: UserUpdate) -> UserRead:
-        return self.updateUser.execute(user_id, data)
+        return toUserRead(self.updateUser.execute(user_id, data))
 
     def change_status(self, user_id: UUID, data: UserStatusUpdate) -> UserRead:
         self.checkStatus.execute(user_id, data)
-        return self.changeStatus.execute(user_id, data)
+        return toUserRead(self.changeStatus.execute(user_id, data))
