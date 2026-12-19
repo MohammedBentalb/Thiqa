@@ -19,4 +19,4 @@ class User(Base):
     status : Mapped[UserStatusEnum] = mapped_column(sa.Enum(UserStatusEnum, name="user_status"), default=UserStatusEnum.ACTIVE)
     role_id : Mapped[uuid.UUID] = mapped_column(sa.ForeignKey('roles.id'))
     
-    role : Mapped[Role] = relationship()
+    role : Mapped[Role] = relationship(lazy='joined')

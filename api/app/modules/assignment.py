@@ -15,5 +15,5 @@ class Assignment(Base):
     manager_id: Mapped[uuid.UUID] = mapped_column(sa.ForeignKey("users.id"), index=True)
     assigned_at: Mapped[datetime] = mapped_column(sa.DateTime(timezone=True), server_default=sa.func.now())
 
-    client: Mapped[User] = relationship(foreign_keys=[client_id])
-    manager: Mapped[User] = relationship(foreign_keys=[manager_id])
+    client: Mapped[User] = relationship(foreign_keys=[client_id], lazy='joined')
+    manager: Mapped[User] = relationship(foreign_keys=[manager_id], lazy='joined')
