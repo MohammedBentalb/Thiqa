@@ -1,17 +1,11 @@
-from uuid import UUID
 from app.core.status import UserStatusTransition
-from app.exceptions.user.userNotFoundException import UserNotFoundException
-from app.repository.userRepository import UserRepository
-from app.schemas.userSchemas import UserStatusUpdate
+from app.enums.userStatusEnum import UserStatusEnum
+from app.modules.user import User
 
 
 class CheckUserStatusAction:
-    def __init__(self, userRepo: UserRepository, transition: UserStatusTransition):
-        self.userRepo = userRepo
+    def __init__(self, transition: UserStatusTransition):
         self.transition = transition
 
-    def execute(self, user_id: UUID, data: UserStatusUpdate) -> None:
-        user = self.userRepo.get(user_id)
-        if user is None:
-            raise UserNotFoundException(user_id)
-        self.transition.ensure(user.status, data.status)
+    def execute(self, user: User, status: UserStatusEnum) -> None:
+        self.transition.ensure(user.status, status)

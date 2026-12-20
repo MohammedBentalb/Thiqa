@@ -1,5 +1,11 @@
 from typing import Annotated
 from fastapi import Depends
+from app.actions.account.changeAccountStatusAction import ChangeAccountStatusAction
+from app.actions.account.checkAccountAction import CheckAccountAction
+from app.actions.account.checkAccountStatusAction import CheckAccountStatusAction
+from app.actions.account.createAccountAction import CreateAccountAction
+from app.actions.account.getAccountAction import GetAccountAction
+from app.actions.account.listAccountsAction import ListAccountsAction
 from app.actions.assigment.checkAssignmentAction import CheckAssignmentAction
 from app.actions.assigment.createAssignmentAction import CreateAssignmentAction
 from app.actions.assigment.getClientAssignmentAction import GetClientAssignmentAction
@@ -13,8 +19,9 @@ from app.actions.createUserAction import CreateUserAction
 from app.actions.getUserAction import GetUserAction
 from app.actions.listUsersAction import ListUsersAction
 from app.actions.updateUserAction import UpdateUserAction
-from app.dependencies.get_repositories import AssignmentRepoDep, RoleRepoDep, UserRepoDep
-from app.dependencies.get_transitions import UserStatusTransitionDep
+from app.dependencies.get_generators import AccountNumberGeneratorDep
+from app.dependencies.get_repositories import AccountRepoDep, AssignmentRepoDep, RoleRepoDep, UserRepoDep
+from app.dependencies.get_transitions import AccountStatusTransitionDep, UserStatusTransitionDep
 from app.dependencies.get_uow import UowDep
 
 
@@ -34,12 +41,12 @@ def get_update_user_action(uow: UowDep, userRepo: UserRepoDep) -> UpdateUserActi
     return UpdateUserAction(uow, userRepo)
 
 
-def get_check_user_status_action(userRepo: UserRepoDep, transition: UserStatusTransitionDep) -> CheckUserStatusAction:
-    return CheckUserStatusAction(userRepo, transition)
+def get_check_user_status_action(transition: UserStatusTransitionDep) -> CheckUserStatusAction:
+    return CheckUserStatusAction(transition)
 
 
-def get_change_user_status_action(uow: UowDep, userRepo: UserRepoDep) -> ChangeUserStatusAction:
-    return ChangeUserStatusAction(uow, userRepo)
+def get_change_user_status_action(uow: UowDep) -> ChangeUserStatusAction:
+    return ChangeUserStatusAction(uow)
 
 
 def get_check_role_action() -> CheckRoleAction:
@@ -84,3 +91,39 @@ CheckAssignmentActionDep = Annotated[CheckAssignmentAction, Depends(get_check_as
 GetClientAssignmentActionDep = Annotated[GetClientAssignmentAction, Depends(get_get_client_assignment_action)]
 ReassignClientActionDep = Annotated[ReassignClientAction, Depends(get_reassign_client_action)]
 ListAssignmentsActionDep = Annotated[ListAssignmentsAction, Depends(get_list_assignments_action)]
+
+
+def get_check_account_action(accountRepo: AccountRepoDep) -> CheckAccountAction:
+    return CheckAccountAction(accountRepo)
+
+
+def get_create_account_action(uow: UowDep, accountRepo: AccountRepoDep, numberGenerator: AccountNumberGeneratorDep) -> CreateAccountAction:
+    return CreateAccountAction(uow, accountRepo, numberGenerator)
+
+
+CheckAccountActionDep = Annotated[CheckAccountAction, Depends(get_check_account_action)]
+CreateAccountActionDep = Annotated[CreateAccountAction, Depends(get_create_account_action)]
+
+
+def get_list_accounts_action(accountRepo: AccountRepoDep) -> ListAccountsAction:
+    return ListAccountsAction(accountRepo)
+
+
+ListAccountsActionDep = Annotated[ListAccountsAction, Depends(get_list_accounts_action)]
+
+
+def get_get_account_action(accountRepo: AccountRepoDep) -> GetAccountAction:
+    return GetAccountAction(accountRepo)
+
+
+def get_check_account_status_action(transition: AccountStatusTransitionDep) -> CheckAccountStatusAction:
+    return CheckAccountStatusAction(transition)
+
+
+def get_change_account_status_action(uow: UowDep) -> ChangeAccountStatusAction:
+    return ChangeAccountStatusAction(uow)
+
+
+GetAccountActionDep = Annotated[GetAccountAction, Depends(get_get_account_action)]
+CheckAccountStatusActionDep = Annotated[CheckAccountStatusAction, Depends(get_check_account_status_action)]
+ChangeAccountStatusActionDep = Annotated[ChangeAccountStatusAction, Depends(get_change_account_status_action)]

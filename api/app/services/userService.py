@@ -34,5 +34,6 @@ class UserService:
         return toUserRead(self.updateUser.execute(user_id, data))
 
     def change_status(self, user_id: UUID, data: UserStatusUpdate) -> UserRead:
-        self.checkStatus.execute(user_id, data)
-        return toUserRead(self.changeStatus.execute(user_id, data))
+        user = self.getUser.execute(user_id)
+        self.checkStatus.execute(user, data.status)
+        return toUserRead(self.changeStatus.execute(user, data))
