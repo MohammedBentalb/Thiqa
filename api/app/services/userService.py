@@ -1,10 +1,10 @@
 from uuid import UUID
-from app.actions.changeUserStatusAction import ChangeUserStatusAction
-from app.actions.checkUserStatusAction import CheckUserStatusAction
-from app.actions.createUserAction import CreateUserAction
-from app.actions.getUserAction import GetUserAction
-from app.actions.listUsersAction import ListUsersAction
-from app.actions.updateUserAction import UpdateUserAction
+from app.actions.user.changeUserStatusAction import ChangeUserStatusAction
+from app.actions.user.checkUserStatusAction import CheckUserStatusAction
+from app.actions.user.createUserAction import CreateUserAction
+from app.actions.user.getUserAction import GetUserAction
+from app.actions.user.listUsersAction import ListUsersAction
+from app.actions.user.updateUserAction import UpdateUserAction
 from app.mappers.userMapper import toUserPage, toUserRead
 from app.schemas.pageSchemas import Page
 from app.schemas.userSchemas import UserCreate, UserFilters, UserRead, UserStatusUpdate, UserUpdate

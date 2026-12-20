@@ -5,9 +5,9 @@ from app.actions.account.checkAccountStatusAction import CheckAccountStatusActio
 from app.actions.account.createAccountAction import CreateAccountAction
 from app.actions.account.getAccountAction import GetAccountAction
 from app.actions.account.listAccountsAction import ListAccountsAction
-from app.actions.checkRoleAction import CheckRoleAction
-from app.actions.checkStatusAction import CheckStatusAction
-from app.actions.getUserAction import GetUserAction
+from app.actions.user.checkRoleAction import CheckRoleAction
+from app.actions.user.checkStatusAction import CheckStatusAction
+from app.actions.user.getUserAction import GetUserAction
 from app.enums.roleTypeEnum import RoleTypeEnum
 from app.enums.userStatusEnum import UserStatusEnum
 from app.mappers.accountMapper import toAccountPage, toAccountRead
