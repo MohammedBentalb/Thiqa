@@ -38,3 +38,7 @@ class AccountRepository(BaseRepository[Account]):
         query = select(Account).where(*filters).order_by(order, tie).limit(limit).offset(offset)
         total = self.session.scalar(select(func.count()).select_from(Account).where(*filters))
         return list(self.session.scalars(query)), total
+
+    def get_for_update(self, id: UUID) -> Account | None:
+        query = select(Account).where(Account.id == id).with_for_update(of=Account).execution_options(populate_existing=True)
+        return self.session.scalar(query)
