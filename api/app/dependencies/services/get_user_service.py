@@ -1,7 +1,8 @@
 from typing import Annotated
 from fastapi import Depends
-from app.dependencies.get_actions import (ChangeUserStatusActionDep, CheckUserStatusActionDep, CreateUserActionDep,
-                                          GetUserActionDep, ListUsersActionDep, UpdateUserActionDep)
+from app.dependencies.actions.get_user_actions import (ChangeUserStatusActionDep, CheckUserStatusActionDep,
+                                                       CreateUserActionDep, GetUserActionDep, ListUsersActionDep,
+                                                       UpdateUserActionDep)
 from app.services.userService import UserService
 
 

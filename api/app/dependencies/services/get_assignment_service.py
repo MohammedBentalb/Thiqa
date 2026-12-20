@@ -1,8 +1,9 @@
 from typing import Annotated
 from fastapi import Depends
-from app.dependencies.get_actions import (CheckAssignmentActionDep, CheckRoleActionDep, CheckStatusActionDep,
-                                          CreateAssignmentActionDep, GetClientAssignmentActionDep, GetUserActionDep,
-                                          ListAssignmentsActionDep, ReassignClientActionDep)
+from app.dependencies.actions.get_assignment_actions import (CheckAssignmentActionDep, CreateAssignmentActionDep,
+                                                             GetClientAssignmentActionDep, ListAssignmentsActionDep,
+                                                             ReassignClientActionDep)
+from app.dependencies.actions.get_user_actions import CheckRoleActionDep, CheckStatusActionDep, GetUserActionDep
 from app.services.assignmentService import AssignmentService
 
 

@@ -1,7 +1,7 @@
 from typing import Annotated
 from uuid import UUID
 from fastapi import APIRouter, Query
-from app.dependencies.get_assignment_service import AssignmentServiceDep
+from app.dependencies.services.get_assignment_service import AssignmentServiceDep
 from app.schemas.assignmentSchemas import AssignmentCreate, AssignmentFilters, AssignmentRead, AssignmentUpdate
 from app.schemas.pageSchemas import Page
 

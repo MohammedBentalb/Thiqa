@@ -1,8 +1,9 @@
 from typing import Annotated
 from fastapi import Depends
-from app.dependencies.get_actions import (ChangeAccountStatusActionDep, CheckAccountActionDep, CheckAccountStatusActionDep,
-                                          CheckRoleActionDep, CheckStatusActionDep, CreateAccountActionDep,
-                                          GetAccountActionDep, GetUserActionDep, ListAccountsActionDep)
+from app.dependencies.actions.get_account_actions import (ChangeAccountStatusActionDep, CheckAccountActionDep,
+                                                          CheckAccountStatusActionDep, CreateAccountActionDep,
+                                                          GetAccountActionDep, ListAccountsActionDep)
+from app.dependencies.actions.get_user_actions import CheckRoleActionDep, CheckStatusActionDep, GetUserActionDep
 from app.services.accountService import AccountService
 
 

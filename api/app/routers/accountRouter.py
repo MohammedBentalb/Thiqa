@@ -1,7 +1,7 @@
 from typing import Annotated
 from uuid import UUID
 from fastapi import APIRouter, Query
-from app.dependencies.get_account_service import AccountServiceDep
+from app.dependencies.services.get_account_service import AccountServiceDep
 from app.schemas.accountSchemas import AccountCreate, AccountFilters, AccountRead, AccountStatusUpdate
 from app.schemas.pageSchemas import Page
 
