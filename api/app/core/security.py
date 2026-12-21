@@ -1,8 +1,11 @@
-import hashlib
-import os
+from pwdlib import PasswordHash
+
+passwordHash = PasswordHash.recommended()
 
 
 def hashPassword(password: str) -> str:
-    salt = os.urandom(16)
-    digest = hashlib.scrypt(password.encode(), salt=salt, n=2 ** 14, r=8, p=1)
-    return f'{salt.hex()}${digest.hex()}'
+    return passwordHash.hash(password)
+
+
+def verifyPassword(password: str, hashed: str) -> bool:
+    return passwordHash.verify(password, hashed)
