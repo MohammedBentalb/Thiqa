@@ -22,3 +22,13 @@ class TransactionRead(BaseModel):
 
 class DepositRead(TransactionRead):
     account: AccountRead
+
+
+class WithdrawalCreate(BaseModel):
+    account_id: UUID
+    amount: Decimal = Field(gt=0, max_digits=18, decimal_places=2)
+    reason: str | None = Field(default=None, max_length=255)
+
+
+class WithdrawalRead(TransactionRead):
+    account: AccountRead
