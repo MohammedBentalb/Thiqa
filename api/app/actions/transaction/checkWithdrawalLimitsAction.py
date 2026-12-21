@@ -1,6 +1,6 @@
 from datetime import datetime, timezone
 from decimal import Decimal
-from app.core.limits import WithdrawalLimits
+from app.helpers.limits import WithdrawalLimits
 from app.exceptions.transaction.limitExceededException import LimitExceededException
 from app.modules.account import Account
 from app.repository.transactionRepository import TransactionRepository

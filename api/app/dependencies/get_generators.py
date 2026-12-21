@@ -1,6 +1,6 @@
 from typing import Annotated
 from fastapi import Depends
-from app.core.accountNumber import AccountNumberGenerator
+from app.helpers.accountNumber import AccountNumberGenerator
 
 
 def get_account_number_generator() -> AccountNumberGenerator:

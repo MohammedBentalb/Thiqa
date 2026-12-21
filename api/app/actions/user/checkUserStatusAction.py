@@ -1,4 +1,4 @@
-from app.core.status import UserStatusTransition
+from app.helpers.status import UserStatusTransition
 from app.enums.userStatusEnum import UserStatusEnum
 from app.modules.user import User
 

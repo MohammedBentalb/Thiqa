@@ -1,4 +1,4 @@
-from app.core.status import AccountStatusTransition
+from app.helpers.status import AccountStatusTransition
 from app.enums.accountStatusEnum import AccountStatusEnum
 from app.modules.account import Account
 

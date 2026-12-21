@@ -1,6 +1,6 @@
 from typing import Annotated
 from fastapi import Depends
-from app.core.status import AccountStatusTransition, UserStatusTransition
+from app.helpers.status import AccountStatusTransition, UserStatusTransition
 
 
 def get_user_status_transition() -> UserStatusTransition:

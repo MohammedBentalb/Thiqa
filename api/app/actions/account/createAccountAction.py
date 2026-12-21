@@ -1,4 +1,4 @@
-from app.core.accountNumber import AccountNumberGenerator
+from app.helpers.accountNumber import AccountNumberGenerator
 from app.core.uow import UnitOfWork
 from app.decorators.transaction.transactional import transactional
 from app.enums.accountTypeEnum import AccountTypeEnum
