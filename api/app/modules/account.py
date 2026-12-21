@@ -27,4 +27,4 @@ class Account(Base):
     opened_at: Mapped[datetime] = mapped_column(sa.DateTime(timezone=True), server_default=sa.func.now())
     user_id: Mapped[uuid.UUID] = mapped_column(sa.ForeignKey("users.id"), index=True)
 
-    user: Mapped[User] = relationship()
+    user: Mapped[User] = relationship(lazy='joined')
